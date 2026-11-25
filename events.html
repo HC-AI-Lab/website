@@ -248,6 +248,21 @@
     }
     .ev-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+
+    /* anchor targets clear the fixed 76px header (QR code links to #workshop-2026-12-02) */
+    .ev-item { scroll-margin-top: 112px; }
+    /* event-details card (used for announcements, e.g. workshops) */
+    .ev-event { display: grid; grid-template-columns: 1fr 190px; gap: 22px; align-items: start; padding: 20px 24px 24px; }
+    .ev-facts a { color: #D11B17; text-decoration: underline; font-weight: 700; }
+    .ev-facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; font-size: .9rem; }
+    .ev-facts dt { font-weight: 800; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .ev-facts dd { margin: 0; }
+    .ev-poster { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(13,59,46,.12); }
+    .ev-poster img { display: block; width: 100%; height: auto; }
+    .ev-poster-cap { display: block; text-align: center; font-size: .78rem; margin-top: 8px; }
+    .ev-upcoming { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #D11B17; color: #fff; font-size: .66rem; letter-spacing: .1em; vertical-align: middle; }
+    @media (max-width: 640px) { .ev-event { grid-template-columns: 1fr; } .ev-poster { max-width: 240px; } .ev-facts { grid-template-columns: 1fr; gap: 2px; } .ev-facts dd { margin-bottom: 8px; } }
+
     /* "More coming" footer card */
     .ev-more {
       border: 1px dashed rgba(13,59,46,.18);
@@ -357,7 +372,7 @@
         <h1>Lab milestones<br><span style="font-family: 'Times New Roman', Times, serif;">&amp;</span> activities.</h1>
         <p class="ev-hero-lead">A record of the Human-Centered AI Lab's progress — from conception to a fully operational research facility.</p>
         <div class="ev-stats">
-          <div class="ev-stat"><strong>3</strong><span>Events so far</span></div>
+          <div class="ev-stat"><strong>4</strong><span>Events so far</span></div>
           <div class="ev-stat"><strong>2026</strong><span>Founded</span></div>
           <div class="ev-stat"><strong>in FCIT</strong><span>Punjab University</span></div>
         </div>
@@ -368,6 +383,68 @@
     <section class="ev-body">
       <div class="container">
         <div class="ev-timeline">
+
+          <!-- ── EVENT 04 — Workshop (upcoming), 2 Dec 2026 ── -->
+          <!-- Linked from the poster's QR code: events.html#workshop-2026-12-02 -->
+          <div class="ev-item reveal" id="workshop-2026-12-02">
+            <div class="ev-date-col">
+              <div class="ev-day">02</div>
+              <div class="ev-mon">Dec</div>
+              <div class="ev-yr">2026</div>
+              <div class="ev-dot"></div>
+            </div>
+            <article class="ev-card">
+              <div class="ev-card-head">
+                <p class="ev-card-tag">Event 04 <span class="ev-upcoming">UPCOMING</span></p>
+                <h2 class="ev-card-title">Workshop: Deploying and Integrating Open-Weight AI Models On-Premises</h2>
+                <p class="ev-card-desc">Open-weight large language models (LLMs) can be hosted entirely on an institution's own computing infrastructure. This workshop introduces the on-premises deployment of such models on the HCAI Lab's GPU server and their integration into the software development workflow as a coding assistant.</p>
+              </div>
+              <div class="ev-event">
+                <dl class="ev-facts">
+                  <dt>Schedule</dt><dd>Wednesday, 2<sup>nd</sup> December 2026<br>Session I (Group 1): 10:30 – 12:30<br>Session II (Group 2): 13:00 – 15:00</dd>
+                  <dt>Venue</dt><dd>HCAI Lab, Faculty of Computing &amp; Information Technology (FCIT), University of the Punjab, Lahore <br><a href="https://maps.app.goo.gl/bBPWezK8dE6v6bXL8" target="_blank" rel="noopener">Open in Google Maps ↗</a></dd>
+                  <dt>Participants</dt><dd>5th-semester students of Artificial Intelligence, FCIT</dd>
+                  <dt>Learning outcomes</dt><dd>Deploy an open-weight LLM on a GPU server; configure a single model to serve multiple concurrent users (multi-tenancy); access the hosted model remotely from a personal laptop; integrate the model into Visual Studio Code as a coding assistant.</dd>
+                  <dt>Prerequisites</dt><dd>Working knowledge of Python and the Linux command-line interface (CLI). Participants are requested to bring their own laptops.</dd>
+                  <dt>Tools</dt><dd>Open-weight LLMs · Ollama · Visual Studio Code · Continue · Python</dd>
+                  <dt>Resource person</dt><dd>Dr. Mian Muhammad Mubasher, Operations &amp; R&amp;D Lead, HCAI Lab</dd>
+                </dl>
+                <div>
+                  <a class="ev-poster" href="assets/events/workshop-2026-12-02-poster.pdf" target="_blank" rel="noopener"><img src="assets/events/workshop-2026-12-02-poster.jpg" alt="Workshop poster: Deploying and Integrating Open-Weight AI Models On-Premises, 2 December 2026" loading="lazy"></a>
+                  <a class="ev-poster-cap" href="assets/events/workshop-2026-12-02-poster.pdf" target="_blank" rel="noopener">Download poster (PDF)</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ── EVENT 03 — Inauguration Ceremony, 7 Oct 2026 ── -->
+          <div class="ev-item reveal" id="inauguration-2026-10-07">
+            <div class="ev-date-col">
+              <div class="ev-day">07</div>
+              <div class="ev-mon">Oct</div>
+              <div class="ev-yr">2026</div>
+              <div class="ev-dot"></div>
+            </div>
+            <article class="ev-card">
+              <div class="ev-card-head">
+                <p class="ev-card-tag">Event 03</p>
+                <h2 class="ev-card-title">Inauguration Ceremony</h2>
+                <p class="ev-card-desc">The Human-Centered Artificial Intelligence (HCAI) Lab, a partnership between the Turkish Cooperation and Coordination Agency (TİKA) and the University of the Punjab established with the support of the Vice-Chancellor, Prof. Dr. Muhammad Ali (TI, SI), was formally inaugurated by Dr. Ali Ercan, Vice President of TİKA. The ceremony, led by Prof. Engr. Dr. Mahmood Saleem, Pro-Vice-Chancellor, was attended by Mr. Mehmet Eymen Şimşek, Consul General of the Republic of Türkiye in Lahore; Mr. Uğur Vanlıoğlu, Head of the Department of Personnel and Support Services, TİKA; Ms. Saliha Tuna, Country Coordinator, TİKA Pakistan; and Prof. Dr. Eyüp Debik, Rector, and Prof. Dr. Vatan Karakaya, Vice Rector, Yıldız Technical University (YTU). Dr. Mian Muhammad Mubasher presented the journey of the Lab, and Prof. Dr. Engr. Shahzad Sarwar, Dean FCIT and Director of the Lab, delivered the concluding address. The occasion also marked the tripartite Cooperation Protocol among TİKA, YTU and the University of the Punjab, through which YTU becomes the Lab's first international academic partner.</p>
+              </div>
+              <div class="ev-gallery-wrap">
+                <div class="ev-stage" id="stage03" onclick="advance('g03')">
+                  <div class="ev-stage-inner" id="si03">
+                    <!-- slides injected by JS -->
+                  </div>
+                  <div class="ev-stage-overlay"><span>tap to advance →</span></div>
+                  <div class="ev-stage-meta">
+                    <span class="ev-counter" id="count03">1 / 5</span>
+                  </div>
+                </div>
+                <div class="ev-thumbs" id="thumbs03"></div>
+              </div>
+            </article>
+          </div>
 
           <!-- ── EVENT 02 — Readiness Inspection ── -->
           <!--
@@ -512,6 +589,19 @@
      * ─────────────────────────────────────────────────────────────
      */
     const galleries = {
+      g03: {
+        stageInnerId: 'si03',
+        counterId:    'count03',
+        thumbsId:     'thumbs03',
+        baPillId:     null,
+        slides: [
+          { src: 'assets/events/inauguration-img-1.jpeg' },
+          { src: 'assets/events/inauguration-img-2.jpeg' },
+          { src: 'assets/events/inauguration-img-3.jpeg' },
+          { src: 'assets/events/inauguration-img-4.jpeg' },
+          { src: 'assets/events/inauguration-img-5.jpeg' },
+        ]
+      },
       g02: {
         stageInnerId: 'si02',
         counterId:    'count02',
@@ -654,6 +744,7 @@
     }
 
     /* ── init all galleries ── */
+    setupGallery('g03');
     setupGallery('g02');
     setupGallery('g01');
     setupGallery('g00');
