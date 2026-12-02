@@ -260,6 +260,7 @@
     .ev-poster { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(13,59,46,.12); }
     .ev-poster img { display: block; width: 100%; height: auto; }
     .ev-poster-cap { display: block; text-align: center; font-size: .78rem; margin-top: 8px; }
+    #si04 .ev-slide img { object-fit: contain; } /* workshop gallery mixes portrait and landscape photos */
     .ev-upcoming { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #D11B17; color: #fff; font-size: .66rem; letter-spacing: .1em; vertical-align: middle; }
     @media (max-width: 640px) { .ev-event { grid-template-columns: 1fr; } .ev-poster { max-width: 240px; } .ev-facts { grid-template-columns: 1fr; gap: 2px; } .ev-facts dd { margin-bottom: 8px; } }
 
@@ -384,7 +385,7 @@
       <div class="container">
         <div class="ev-timeline">
 
-          <!-- ── EVENT 04 — Workshop (upcoming), 2 Dec 2026 ── -->
+          <!-- ── EVENT 04 — Workshop, 2 Dec 2026 ── -->
           <!-- Linked from the poster's QR code: events.html#workshop-2026-12-02 -->
           <div class="ev-item reveal" id="workshop-2026-12-02">
             <div class="ev-date-col">
@@ -395,9 +396,21 @@
             </div>
             <article class="ev-card">
               <div class="ev-card-head">
-                <p class="ev-card-tag">Event 04 <span class="ev-upcoming">UPCOMING</span></p>
+                <p class="ev-card-tag">Event 04</p>
                 <h2 class="ev-card-title">Workshop: Deploying and Integrating Open-Weight AI Models On-Premises</h2>
-                <p class="ev-card-desc">Open-weight large language models (LLMs) can be hosted entirely on an institution's own computing infrastructure. This workshop introduces the on-premises deployment of such models on the HCAI Lab's GPU server and their integration into the software development workflow as a coding assistant.</p>
+                <p class="ev-card-desc">The first cohort of the HCAI Lab's hands-on workshop on deploying and integrating open-weight AI models on-premises was held for all 73 fifth-semester Artificial Intelligence students of FCIT, in two sessions. Framed around the five-layer view of AI (energy, chips, infrastructure, models and applications), the workshop argued that open-weight models let an institution operate the infrastructure, model and application layers itself, keeping its data on the premises. Participants used a 27-billion-parameter open-weight model served from the Lab's own GPU server, both as a conversational interface (Open WebUI) and as a coding assistant in Visual Studio Code (Continue), and then built their own private AI backends on Lab workstations using containerised deployment (Docker and Ollama), connected to their own development environments.</p>
+              </div>
+              <div class="ev-gallery-wrap">
+                <div class="ev-stage" id="stage04" onclick="advance('g04')">
+                  <div class="ev-stage-inner" id="si04">
+                    <!-- slides injected by JS -->
+                  </div>
+                  <div class="ev-stage-overlay"><span>tap to advance →</span></div>
+                  <div class="ev-stage-meta">
+                    <span class="ev-counter" id="count04">1 / 25</span>
+                  </div>
+                </div>
+                <div class="ev-thumbs" id="thumbs04"></div>
               </div>
               <div class="ev-event">
                 <dl class="ev-facts">
@@ -589,6 +602,39 @@
      * ─────────────────────────────────────────────────────────────
      */
     const galleries = {
+      g04: {
+        stageInnerId: 'si04',
+        counterId:    'count04',
+        thumbsId:     'thumbs04',
+        baPillId:     null,
+        slides: [
+          { src: 'assets/events/workshop-2026-12-02-img-01.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-02.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-03.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-04.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-05.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-06.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-07.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-08.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-09.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-10.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-11.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-12.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-13.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-14.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-15.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-16.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-17.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-18.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-19.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-20.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-21.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-22.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-23.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-24.jpg' },
+          { src: 'assets/events/workshop-2026-12-02-img-25.jpg' },
+        ]
+      },
       g03: {
         stageInnerId: 'si03',
         counterId:    'count03',
@@ -744,6 +790,7 @@
     }
 
     /* ── init all galleries ── */
+    setupGallery('g04');
     setupGallery('g03');
     setupGallery('g02');
     setupGallery('g01');
