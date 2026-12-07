@@ -139,6 +139,9 @@
       padding: 22px 24px 18px;
       border-bottom: 1px solid var(--line);
     }
+    .ev-share { margin-left: 10px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+      color: var(--clay); font: inherit; font-size: .58rem; letter-spacing: .12em; cursor: pointer; vertical-align: middle; }
+    .ev-share:hover { border-color: var(--clay); }
     .ev-card-tag {
       font-family: "DM Mono", monospace;
       font-size: .58rem; letter-spacing: .2em;
@@ -468,7 +471,7 @@
               readiness-img-1.jpg  — gallery extra 1
               readiness-img-2.jpg  — gallery extra 2
           -->
-          <div class="ev-item reveal">
+          <div class="ev-item reveal" id="readiness-2025-07-15">
             <div class="ev-date-col">
               <div class="ev-day">15</div>
               <div class="ev-mon">Jul</div>
@@ -503,7 +506,7 @@
               hardware-img-1.jpg through hardware-img-6.jpg
             Add or remove <slide> entries in the JS galleries object below to match however many you have.
           -->
-          <div class="ev-item reveal">
+          <div class="ev-item reveal" id="hardware-delivery-2025-07-04">
             <div class="ev-date-col">
               <div class="ev-day">04</div>
               <div class="ev-mon">Jul</div>
@@ -536,7 +539,7 @@
             Images needed in assets/events/:
               design-main.jpg — single image, no gallery
           -->
-          <div class="ev-item reveal">
+          <div class="ev-item reveal" id="lab-design-2025-06-20">
             <div class="ev-date-col">
               <div class="ev-day">20</div>
               <div class="ev-mon">Jun</div>
@@ -796,5 +799,23 @@
     setupGallery('g01');
     setupGallery('g00');
   </script>
+<script>
+/* Share link on every event card: copies events.html#<event-id> (or opens the phone's share sheet). */
+document.querySelectorAll('.ev-item[id]').forEach(function (item) {
+  var tag = item.querySelector('.ev-card-tag'); if (!tag) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'ev-share';
+  b.textContent = '🔗 Copy link'; b.title = 'Copy a direct link to this event';
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var url = location.origin + location.pathname + '#' + item.id;
+    var title = (item.querySelector('.ev-card-title') || {}).textContent || document.title;
+    var done = function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+    else prompt('Copy this link:', url);
+  });
+  tag.appendChild(b);
+});
+</script>
 </body>
 </html>
